@@ -50,7 +50,7 @@ const createOrder = async (
       return next(new BadRequestError('Некорректная сумма заказа'));
     }
 
-    return res.status(201).json({
+    return res.json({
       id: faker.string.uuid(),
       total: calculatedTotal,
     });
