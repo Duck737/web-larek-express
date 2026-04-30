@@ -15,6 +15,8 @@ services:
       MONGO_INITDB_ROOT_PASSWORD: example
     volumes:
       - db:/data/db
+    ports:
+      - 27017:27017
     networks:
       - internal
 
@@ -26,7 +28,7 @@ services:
       - backend/.env
     volumes:
       - ./backend/src:/app/src
-      - public:/app/src/public
+      - ./backend/src/public:/app/src/public
     ports:
       - 3000:3000
     networks:
@@ -41,7 +43,7 @@ services:
       - 80:80
     volumes:
       - frontend:/var/app
-      - public:/var/public
+      - ./backend/src/public:/var/public
     depends_on:
       - frontend
       - backend
@@ -50,7 +52,6 @@ services:
 
 volumes:
   frontend:
-  public:
   db:
 
 networks:
